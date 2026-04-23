@@ -1,0 +1,9 @@
+# mgt.sh launch list
+# Format: SERVER=<name>,SCRIPT=<file|ALL>[,WAIT_LOG=1][,ABORT_ON_TIMEOUT=1][,APP_PATTERN=<pattern>][,SUCCESS_TEXT=<text>]
+# WAIT_LOG and ABORT_ON_TIMEOUT default to 0 when omitted.
+# SUCCESS_TEXT defaults to DEFAULT_SUCCESS_TEXT from orchestrator.conf when omitted.
+
+SERVER=LOCAL,SCRIPT=batch1.sh,WAIT_LOG=1,ABORT_ON_TIMEOUT=1,APP_PATTERN=MyAppName,SUCCESS_TEXT=MyApp is ready
+SERVER=SERV1,SCRIPT=batch2.sh,WAIT_LOG=1,APP_PATTERN=OrderService
+SERVER=SERV2,SCRIPT=batch3.sh
+SERVER=SERV1,SCRIPT=ALL,WAIT_LOG=1,ABORT_ON_TIMEOUT=1,APP_PATTERN=DefaultApp
